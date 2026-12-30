@@ -1,0 +1,606 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #06091a;
+    color: white;
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 15, 40, 0.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #28416c;
+}
+
+nav {
+    max-width: 1500px;
+    margin: auto;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #40eaff;
+    direction: ltr;
+    text-shadow: 0 0 18px #00bfff;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.nav-links a {
+    color: #e4eaff;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #40eaff;
+    text-shadow: 0 0 10px #40eaff;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#menuBtn {
+    display: none;
+    background: #19234a;
+    color: white;
+    border: 1px solid #40eaff;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 22px;
+}
+
+/* الواجهة الرئيسية */
+
+.hero {
+    min-height: 90vh;
+    padding: 70px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 50px;
+    background:
+        radial-gradient(ellipse at 25% 45%,
+        #24205b 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%,
+        #10294a 0%, transparent 45%);
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: appear 1.2s ease both;
+}
+
+.tag {
+    display: inline-block;
+    background: #182647;
+    color: #63e9ff;
+    border: 1px solid #2b6686;
+    border-radius: 30px;
+    padding: 7px 20px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 90px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,
+        #35e7ff, #a877ff, #ff58bb);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 22px;
+    color: #c6d0ed;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 32px;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    background: linear-gradient(120deg,
+        #633cff, #008de8);
+    box-shadow: 0 0 25px #5340c866;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px #00c8ff99;
+}
+
+/* الذرة المتحركة */
+
+.atom-scene {
+    width: min(40vw, 480px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.atom {
+    width: 90%;
+    aspect-ratio: 1;
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+        white, #ff7bd5 20%, #a32dff 55%, #410064);
+    box-shadow:
+        0 0 35px #ff3fce,
+        0 0 80px #9a3cff,
+        0 0 120px #7135ff;
+    animation: pulse 2s infinite alternate;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 38%;
+    border: 3px solid #48ddff;
+    border-radius: 50%;
+    box-shadow: 0 0 14px #22c8ff,
+                inset 0 0 12px #22c8ff;
+}
+
+.o1 {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.o2 {
+    transform: translate(-50%, -50%) rotate(60deg);
+    border-color: #c178ff;
+}
+
+.o3 {
+    transform: translate(-50%, -50%) rotate(120deg);
+    border-color: #ff67bb;
+}
+
+.orbit i {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+        white, #00e5ff, #0077ff);
+    box-shadow: 0 0 20px #00e5ff;
+    offset-path: ellipse(50% 50% at 50% 50%);
+    animation: electron 3s linear infinite;
+}
+
+.o2 i {
+    animation-delay: -1s;
+}
+
+.o3 i {
+    animation-delay: -2s;
+}
+
+@keyframes electron {
+    to { offset-distance: 100%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-22px); }
+}
+
+@keyframes pulse {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.5); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الأقسام العامة */
+
+.section {
+    padding: 85px 7%;
+    max-width: 1600px;
+    margin: auto;
+    text-align: center;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    color: #54e4ff;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px #00bfff55;
+}
+
+.subtitle {
+    color: #b5c5e8;
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.info-box, .quiz-box {
+    background: rgba(20, 28, 62, 0.95);
+    border: 1px solid #344878;
+    border-radius: 24px;
+    padding: 35px;
+    max-width: 1000px;
+    margin: auto;
+    box-shadow: 0 12px 40px #0005;
+}
+
+.info-box p {
+    font-size: 21px;
+    color: #d4ddf7;
+}
+
+/* القائمة الجانبية */
+
+.explorer {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    text-align: right;
+}
+
+.sidebar {
+    background: #111932;
+    border: 1px solid #344878;
+    border-radius: 22px;
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: #58e5ff;
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+.part-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: #1b2548;
+    color: white;
+    border: 1px solid #33416c;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.part-btn b {
+    color: #56e2ff;
+}
+
+.part-btn:hover,
+.part-btn.active {
+    background: linear-gradient(120deg,
+        #4234a4, #0868a5);
+    border-color: #53dfff;
+    transform: translateX(-4px);
+}
+
+.detail-panel {
+    background: linear-gradient(145deg,
+        #18234a, #10152e);
+    border: 1px solid #3d5489;
+    border-radius: 24px;
+    padding: 35px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 0 30px #214e9b33;
+}
+
+.particle-icon {
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 45px;
+    font-weight: bold;
+    background: #ff426c;
+    box-shadow: 0 0 25px #ff426c88;
+    margin-bottom: 20px;
+}
+
+.detail-panel h3 {
+    font-size: 36px;
+    color: #6deaff;
+    margin-bottom: 10px;
+}
+
+.detail-panel p {
+    font-size: 22px;
+    color: #e0e6ff;
+}
+
+.properties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.property {
+    background: #222f56;
+    border: 1px solid #405784;
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: #bcefff;
+}
+
+/* كروت الحقائق */
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.fact-card {
+    background: #151d3c;
+    border: 1px solid #344878;
+    border-radius: 22px;
+    padding: 35px 20px;
+    transition: 0.3s;
+}
+
+.fact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #5c4fff66;
+}
+
+.fact-card strong {
+    display: block;
+    font-size: 55px;
+    color: #54e4ff;
+}
+
+.fact-card h3 {
+    font-size: 25px;
+}
+
+/* العناصر */
+
+.elements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.element {
+    padding: 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,
+        #24335c, #15203f);
+    border: 1px solid #40578b;
+    transition: 0.3s;
+}
+
+.element:hover {
+    transform: scale(1.04);
+    border-color: #48e5ff;
+    box-shadow: 0 0 20px #00bfff44;
+}
+
+.element small {
+    display: block;
+    text-align: right;
+    color: #a8caff;
+    font-size: 18px;
+}
+
+.element strong {
+    display: block;
+    font-size: 48px;
+    color: #5beaff;
+    direction: ltr;
+}
+
+.element span {
+    font-size: 20px;
+}
+
+/* الاختبار */
+
+.quiz-box {
+    max-width: 800px;
+}
+
+#question {
+    font-size: 26px;
+    margin: 20px 0;
+}
+
+#answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    background: #202c50;
+    color: white;
+    border: 1px solid #425a8c;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+.answer:hover {
+    background: #304477;
+}
+
+.answer.correct {
+    background: #12683f;
+    border-color: #39f599;
+}
+
+.answer.wrong {
+    background: #822b42;
+    border-color: #ff6688;
+}
+
+#feedback {
+    margin: 15px 0;
+    font-size: 20px;
+}
+
+#nextBtn, #restartBtn {
+    margin-top: 15px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+/* الفوتر */
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #10162e;
+    border-top: 1px solid #344878;
+}
+
+footer h3 {
+    color: #54e4ff;
+    font-size: 26px;
+}
+
+footer a {
+    color: #54e4ff;
+}
+
+/* الموبايل */
+
+@media (max-width: 900px) {
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    #menuBtn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .atom-scene {
+        width: min(75vw, 350px);
+    }
+
+    .explorer {
+        grid-template-columns: 1fr;
+    }
+
+    .elements-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .detail-panel {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

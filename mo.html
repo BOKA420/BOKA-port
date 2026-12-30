@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الذرة | Atom World</title> 
+
+    <link rel="icon"  href="./Neon 3D Atom Icon.png">
+    <link rel="stylesheet" href="mo.css">
+    
+</head>
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <!-- القائمة العلوية -->
+    <header>
+        <nav>
+            <div class="logo">⚛ ATOM WORLD</div>
+
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن الذرة</a>
+                <a href="#parts">المكونات</a>
+                <a href="#elements">العناصر</a>
+                <a href="#quiz">الاختبار</a>
+                <a href="#contact">التواصل</a>
+            </div>
+
+            <button id="menuBtn">☰</button>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <span class="tag">🔬 منصة العلوم التعليمية</span>
+
+            <h1>اكتشف أسرار <span>عالم الذرة</span></h1>
+
+            <p>
+                ادخل إلى عالم مليء بالاكتشافات، وتعرف على
+                مكونات الذرة وخصائصها والعناصر الكيميائية
+                بطريقة تفاعلية وممتعة.
+            </p>
+
+            <a class="main-btn" href="#parts">
+                ابدأ الاستكشاف ←
+            </a>
+        </div>
+
+        <!-- نموذج الذرة -->
+        <div class="atom-scene">
+            <div class="atom">
+                <div class="orbit o1"><i></i></div>
+                <div class="orbit o2"><i></i></div>
+                <div class="orbit o3"><i></i></div>
+
+                <div class="nucleus"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- تعريف الذرة -->
+    <section class="section" id="about">
+        <h2>ما هي الذرة؟</h2>
+
+        <div class="info-box">
+            <p>
+                الذرة هي أصغر وحدة من العنصر تحتفظ
+                بخصائصه الكيميائية. وتتكون من نواة
+                تحتوي على البروتونات والنيوترونات،
+                وتحيط بها الإلكترونات في سحابة إلكترونية.
+            </p>
+        </div>
+    </section>
+
+    <!-- القائمة الجانبية التفاعلية -->
+    <section class="section" id="parts">
+
+        <h2>اكتشف مكونات الذرة</h2>
+        <p class="subtitle">
+            اضغط على أي مكون من القائمة لعرض تعريفه
+        </p>
+
+        <div class="explorer">
+
+            <aside class="sidebar">
+
+                <h3>📚 دليل الذرة</h3>
+
+                <button class="part-btn active" data-part="proton">
+                    <span>🔴 البروتون</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="electron">
+                    <span>🔵 الإلكترون</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="neutron">
+                    <span>🟣 النيوترون</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="nucleus">
+                    <span>⚛ النواة</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="atomic">
+                    <span>🔢 العدد الذري</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="mass">
+                    <span>⚖ العدد الكتلي</span>
+                    <b>❮</b>
+                </button>
+
+                <button class="part-btn" data-part="isotope">
+                    <span>🧪 النظائر</span>
+                    <b>❮</b>
+                </button>
+
+            </aside>
+
+            <article class="detail-panel" id="detailPanel">
+
+                <div class="particle-icon" id="partIcon">+</div>
+
+                <h3 id="partTitle">البروتون</h3>
+
+                <p id="partDescription">
+                    جسيم موجب الشحنة يوجد داخل نواة الذرة.
+                </p>
+
+                <div class="properties" id="properties"></div>
+
+            </article>
+
+        </div>
+    </section>
+
+    <!-- معلومات سريعة -->
+    <section class="section">
+        <h2>حقائق عن الذرة</h2>
+
+        <div class="facts">
+
+            <div class="fact-card">
+                <strong>+</strong>
+                <h3>البروتون</h3>
+                <p>شحنة موجبة</p>
+            </div>
+
+            <div class="fact-card">
+                <strong>−</strong>
+                <h3>الإلكترون</h3>
+                <p>شحنة سالبة</p>
+            </div>
+
+            <div class="fact-card">
+                <strong>0</strong>
+                <h3>النيوترون</h3>
+                <p>متعادِل الشحنة</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- العناصر الكيميائية -->
+    <section class="section" id="elements">
+
+        <h2>أشهر العناصر الكيميائية</h2>
+
+        <div class="elements-grid">
+
+            <div class="element">
+                <small>1</small>
+                <strong>H</strong>
+                <span>الهيدروجين</span>
+            </div>
+
+            <div class="element">
+                <small>2</small>
+                <strong>He</strong>
+                <span>الهيليوم</span>
+            </div>
+
+            <div class="element">
+                <small>6</small>
+                <strong>C</strong>
+                <span>الكربون</span>
+            </div>
+
+            <div class="element">
+                <small>7</small>
+                <strong>N</strong>
+                <span>النيتروجين</span>
+            </div>
+
+            <div class="element">
+                <small>8</small>
+                <strong>O</strong>
+                <span>الأكسجين</span>
+            </div>
+
+            <div class="element">
+                <small>11</small>
+                <strong>Na</strong>
+                <span>الصوديوم</span>
+            </div>
+
+            <div class="element">
+                <small>26</small>
+                <strong>Fe</strong>
+                <span>الحديد</span>
+            </div>
+
+            <div class="element">
+                <small>79</small>
+                <strong>Au</strong>
+                <span>الذهب</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- الاختبار -->
+    <section class="section" id="quiz">
+
+        <h2>اختبر معلوماتك</h2>
+
+        <div class="quiz-box">
+
+            <p id="progress"></p>
+
+            <h3 id="question"></h3>
+
+            <div id="answers"></div>
+
+            <p id="feedback"></p>
+
+            <button class="main-btn" id="nextBtn">
+                السؤال التالي
+            </button>
+
+            <button class="main-btn" id="restartBtn">
+                إعادة الاختبار
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- التواصل -->
+    <section class="section" id="contact">
+
+        <h2>تواصل معنا</h2>
+
+        <div class="info-box">
+            <h3>📞 للاستفسارات والتواصل</h3>
+
+            <p>رقم التواصل: 01557433104</p>
+
+            <p>منصة عالم الذرة التعليمية</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>⚛ ATOM WORLD</h3>
+        <p>مشروع العلوم التعليمي</p>
+        <a href="#home">العودة للأعلى ↑</a>
+    </footer>
+<script src="script.js" defer></script>
+</body>
+</html>
